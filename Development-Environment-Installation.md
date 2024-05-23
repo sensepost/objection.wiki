@@ -26,7 +26,7 @@ For a development environment, it is recommended that you use a python virtual e
 
 ```bash
 virtualenv -p python3 ~/py3-venv
-source ~/py-venv/bin/activate
+source ~/py3-venv/bin/activate
 ```
 
 Once active, ensure that you are in the cloned `objection/` directory and install it with:
