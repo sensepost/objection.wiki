@@ -1,17 +1,27 @@
 The installation of the `objection` [python component](components) should be relatively simple. In fact, a simple  `pip3 install objection` will suffice.
 
-# toc
+# TOC
 - [prerequisites](#prerequisites)
 - ['native' installation](#native-installation)
 - ['virtual' installation](#virtual-installation)
 - [errors](#errors)
 
-## prerequisites
+## Prerequisites
 Before continuing with the installation though, make sure you have the following prerequisites met:
 
 - `python` version 3.4+. Check your version with: `python -V`, upgrade/install using your distributions package manager.
 - `pip3` version 9.0+. Check your version with: `pip --version`, upgrade with: `pip install pip --upgrade`.
 - (_optionally_) `virtualenv` version 15+. Check your version with: `virtualenv --version`, upgrade/install with: `pip install virtualenv --upgrade`.
+
+### Further Prerequisites required for patching.
+### Android
+- Android build tools, specifically: adb, aapt, apksigner, zipalign
+- `apktool>=2.9.0` Available from https://apktool.org/docs/install. 
+
+### iOS
+- XCode
+- `applesign` (`npm install -g applesign`)
+- `insert_dylib` https://github.com/Tyilo/insert_dylib
 
 ## 'native' installation
 By 'native', we are referring to a non-`virtualenv` installation, where all of the `objection` dependencies will be installed in your operating systems python module path. There is nothing wrong with this really, but some may prefer to have isolated environments for certain programs. If this is you, check out the next section.
@@ -26,18 +36,18 @@ pip3 install -U objection
 3. Once the dependencies are installed, the `objection` command should be available in your `PATH`. In some shells, it may be necessary to run `hash -r` before the command will be available.
 
 ## 'virtual' installation
-By 'virtual', we are referring to the fact that `objection` will be installed in an isolated python virtual environment. For many, this is the preferred option as `objection` dependencies will have no effect on any locally installed dependencies within the operating systems module path.
+By 'virtual', we are referring to the fact that `objection` will be installed in an isolated Python virtual environment. For many, this is the preferred option as `objection` dependencies will not affect any locally installed dependencies within the operating systems module path.
 
 1. Make sure your system meets the [prerequisites](#prerequisites) detailed in the previous section, including the `virtualenv` command.
 
 2. Create a new virtual environment with:
 ```
-virtualenv --python=python3 ~/virtual-python3
+python3 -m venv ~/objection-venv 
 ```
 
-3. Activate your new python virtual environment with:
+3. Activate your new Python virtual environment with:
 ```
-source ~/virtual-python3/bin/activate
+source ~/objection-venv/bin/activate
 ```
 
 4. Next, start the installation using `pip3` with:
