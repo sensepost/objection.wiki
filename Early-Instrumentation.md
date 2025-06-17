@@ -6,7 +6,7 @@ Under normal circumstances, when `objection` starts up, it will search for and c
 When this startup process is followed, the application is also automatically resumed, but, with the added side effect that you may miss any opportunities to hook and work with code executed on startup.
 
 ## startup commands and scripts
-To combat this, the `explore` subcommand (that starts the REPL) provides two optional flags that can be used to execute an `objection` command or your own Frida scripts before any of the environment related information gathering hooks are run. This makes it possible to hook methods such as those that check SSL pinning information or jailbreak information as the execution of the application in question is resumed.
+To combat this, the `start` subcommand (that starts the REPL) provides two optional flags that can be used to execute an `objection` command or your own Frida scripts before any of the environment related information gathering hooks are run. This makes it possible to hook methods such as those that check SSL pinning information or jailbreak information as the execution of the application in question is resumed.
 
 **Note:** When running within the REPL, hooks that are run attempt to take care to catch any errors that have occurred and report them. When running your own Frida scripts, these protections are not automatically added. Take special care when developing hooks that you catch errors and report on them to make debugging easier!
 
@@ -16,11 +16,10 @@ Lets look at a sample iOS application that performs jailbreak detection as soon 
 It will work as follows. I start the patched application with a debugger attached which will result in the execution flow pausing. Then we start the `objection` REPL with a `--startup-command` :
 
 ```
-$ objection explore --startup-command 'ios jailbreak simulate'
-Running a startup command...
-Job: cf1c8381-5c55-4658-b9fd-2dff56c320d5 - Starting
-Job: cf1c8381-5c55-4658-b9fd-2dff56c320d5 - Started
-[2dff56c320d5] [jailbreak-simulate] A failed lookup for /bin/sh occurred. Marking it as successful.
+$ objection -n Gadget start --startup-command 'ios jailbreak simulate'
+Running a startup command... ios jailbreak simulate
+(agent) Registering job 572683. Name: ios-jailbreak-disable
+(agent) [572683] A failed lookup for /bin/sh occurred. Marking it as successful.
 
      _     _         _   _
  ___| |_  |_|___ ___| |_|_|___ ___
