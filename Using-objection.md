@@ -16,44 +16,50 @@ The `objection` command contains a number of subcommands. Certain subcommands ma
 $ objection --help
 Usage: objection [OPTIONS] COMMAND [ARGS]...
 
-       _     _         _   _
-   ___| |_  |_|___ ___| |_|_|___ ___
-  | . | . | | | -_|  _|  _| | . |   |
-  |___|___|_| |___|___|_| |_|___|_|_|
-          |___|(object)inject(ion)
-
+       _   _         _   _
+   ___| |_|_|___ ___| |_|_|___ ___
+  | . | . | | -_|  _|  _| | . |   |
+  |___|___| |___|___|_| |_|___|_|_|
+        |___|(object)inject(ion)
+  
        Runtime Mobile Exploration
           by: @leonjza from @sensepost
 
-  By default, communications will happen over USB, unless the --network
-  option is provided.
-
 Options:
-  -N, --network       Connect using a network connection instead of USB.
-                      [default: False]
-  -h, --host TEXT     [default: 127.0.0.1]
-  -p, --port INTEGER  [default: 27042]
-  -g, --gadget TEXT   Name of the Frida Gadget/Process to connect to.
-                      [default: Gadget]
-  --help              Show this message and exit.
+  -N, --network            Connect using a network connection instead of USB.
+  -h, --host TEXT          [default: 127.0.0.1]
+  -P, --port INTEGER       [default: 27042]
+  -ah, --api-host TEXT     [default: 127.0.0.1]
+  -ap, --api-port INTEGER  [default: 8888]
+  -n, --name TEXT          Name or bundle identifier to attach to.
+  -S, --serial TEXT        A device serial to connect to.
+  -d, --debug              Enable debug mode with verbose output.
+  -s, --spawn              Spawn the target.
+  -p, --no-pause           Resume the target immediately.
+  -f, --foremost           Use the current foremost application.
+  --debugger               Enable the Chrome debug port.
+  --uid TEXT               Specify the uid to run as (Android only).
+  --help                   Show this message and exit.
 
 Commands:
-  device_type  Get information about an attached device.
-  explore      Start the objection exploration REPL.
-  patchapk     Patch an APK with the frida-gadget.so.
-  patchipa     Patch an IPA with the FridaGadget dylib.
-  version      Prints the current version and exists.
+  api       Start the objection API server in headless mode.
+  patchapk  Patch an APK with the frida-gadget.so.
+  patchipa  Patch an IPA with the FridaGadget dylib.
+  run       Run a single objection command.
+  signapk   Zipalign and sign an APK with the objection key.
+  start     Start a new session
+  version   Prints the current version and exits.
 ```
 
-The most commonly used subcommand is `explore`, which will start the `objection` exploration REPL. Considering the options in the above `--help` output, to connect to a Frida gadget hosted on the network, one would execute `objection -N explore`.
+The most commonly used subcommand is `start` (formerly `explore`), which will start the `objection` exploration REPL. 
 
-The exploration REPL will autocomplete commands when the `[TAB]` key is pressed whenever possible. If you need some help, prefixing your full command with the `help` keyword will print documentation and usage examples for the command in question.
+The exploration REPL will autocomplete commands when the `[TAB]` key is pressed whenever possible. If you need some help, prefixing your full command with the `help` keyword will print documentation and usage examples for some of the commands - however this is not always up to date.
 
 ## getting started (ios edition)
-With `objection` [installed](installation), a [patched IPA](Patching-iOS-Applications) installed to your iOS device and with the device connected authorized to your computer via USB, the `objection` REPL may be started with the `objection explore` command:
+With `objection` [installed](installation), a [patched IPA](Patching-iOS-Applications) installed to your iOS device and with the device connected authorised to your computer via USB, the `objection` REPL may be started with the `objection -n Gadget start` command:
 
 ```txt
-$ objection explore
+$ objection -n Gadget start
 
      _     _         _   _
  ___| |_  |_|___ ___| |_|_|___ ___
@@ -65,10 +71,10 @@ $ objection explore
         by: @leonjza from @sensepost
 
 [tab] for command suggestions
-com.sensepost.ipewpew on (iPad: 10.2.1) [usb] #
+Gadget on (iPad: 10.2.1) [usb] #
 ``` 
 
-When a patched iOS application is started for the first time it will be in a paused state until you start the `objection` REPL, which will resume execution of the target application. If you need to do early instrumentation, the `explore` subcommand has the `--startup-command` and `--startup-script` arguments to help with that. Refer to the [early instrumentation](early-instrumentation) article for more information.
+When a patched iOS application is started for the first time it will be in a paused state until you start the `objection` REPL, which will resume execution of the target application. If you need to do early instrumentation, the `run` subcommand has the `--startup-command` and `--startup-script` arguments to help with that. Refer to the [early instrumentation](early-instrumentation) article for more information.
 
 At this stage, you may now enter commands into the REPL as needed. For example, issuing the `ls` command will display a directory listing of the current directory. By default, starting the `objection` REPL will start in your applications main bundle path:
 
@@ -133,10 +139,10 @@ Regular           420  Complete                              True    True     mo
 Readable: Yes  Writable: Yes
 ```
 
-Interesting, a plist file named 'credentials' and a sqlite database. Let take a look at whats inside the plist. It is possible to download the raw `.plist` file from the mobile devices filesystem to your local filesystem and inspect it that way (In the example below, commands prefixed with a `!` are run as OS commands):
+Interesting, a plist file named 'credentials' and a sqlite database. Let take a look at what is inside the plist. It is possible to download the raw `.plist` file from the mobile devices filesystem to your local filesystem and inspect it that way (In the example below, commands prefixed with a `!` are run as OS commands):
 
 ```
-com.sensepost.ipewpew on (iPad: 10.2.1) [usb] # file download credentials.plist creds.plist
+com.sensepost.ipewpew on (iPad: 10.2.1) [usb] # filesystem download credentials.plist creds.plist
 Downloading /var/mobile/Containers/Data/Application/6CDB1F03-8747-42DE-8376-C4008A2E0731/Documents/credentials.plist to creds.plist
 
 com.sensepost.ipewpew on (iPad: 10.2.1) [usb] # !cat creds.plist
@@ -189,7 +195,7 @@ credentials  {"username":"help","password":"snek"}
 ```
 
 ## getting started (android edition)
-With `objection` [installed](installation), a [patched APK](Patching-Android-Applications) installed to your Android device and with the device connected and authorized to your computer via USB, the `objection` REPL may be started with the `objection explore` command:
+With `objection` [installed](installation), a [patched APK](Patching-Android-Applications) installed to your Android device and with the device connected and authorised to your computer via USB, the `objection` REPL may be started with the `objection -n Gadget start` command:
 
 ```txt
 $ objection explore
@@ -204,10 +210,10 @@ $ objection explore
         by: @leonjza from @sensepost
 
 [tab] for command suggestions
-com.opera.mini.native on (samsung: 6.0.1) [usb] #
+Gadget on (samsung: 6.0.1) [usb] #
 ``` 
 
-When a patched Android application is started for the first time it will be in a paused state until you start the `objection` REPL, which will resume execution of the target application. If you need to do early instrumentation, the `explore` subcommand has the `--startup-command` and `--startup-script` arguments to help with that. Refer to the [early instrumentation](early-instrumentation) article for more information.
+When a patched Android application is started for the first time it will be in a paused state until you start the `objection` REPL, which will resume execution of the target application. If you need to do early instrumentation, the `start` subcommand has the `--startup-command` and `--startup-script` arguments to help with that. Refer to the [early instrumentation](early-instrumentation) article for more information.
 
 At this stage, you may now enter commands into the REPL as needed. For example, issuing the `ls` command will display a directory listing of the current directory. By default, starting the `objection` REPL will start in your applications main bundle path:
 
@@ -275,10 +281,10 @@ File       2017-09-11 10:32:31 GMT  True    True     False     12.4 KiB  raw-632
 Readable: Yes  Writable: Yes
 ```
 
-We can aso download files off of the remote filesystem using the `file download` command:
+We can also download files off of the remote filesystem using the `filesystem download` command:
 
 ```
-com.opera.mini.native on (samsung: 6.0.1) [usb] # file download fhash.dat fhash.dat
+com.opera.mini.native on (samsung: 6.0.1) [usb] # filesystem download fhash.dat fhash.dat
 Downloading /data/user/0/com.opera.mini.native/cache/fhash.dat to fhash.dat
 ```
 
