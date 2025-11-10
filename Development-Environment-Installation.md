@@ -2,12 +2,12 @@ A development installation of objection is slightly more involved when compared 
 
 At a glance, you would need to install python and some dependencies for the command line as well as a node environment and dependencies for the agent. Both should be relatively simple.
 
-## environment
+## Quick Setup
 This section aims to describe both the python and node environment setups needed. A short version of the process is:
 
 - Clone objection with `git clone https://github.com/sensepost/objection.git`.
-- Install objection with `pip3 install --editable .` from the cloned directory.
-- Install agent dependencies with `npm install` in the agent directory.
+- Install objection with `pip3 install --editable .` from the cloned directory. It is recommended to install this in a python virtual environment.
+- Go inside the agent directory `cd agent`, then run `npm install` to install agent dependencies.
 - Compile the agent with `npm run build`.
 
 This should leave you with an `objection` command that can be used anywhere you have the same python environment active. Code changes made in the cloned directory should be active for that command.
