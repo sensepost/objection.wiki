@@ -1,6 +1,6 @@
 Before you can use any of the `objection` commands on an Android application, the application's APK itself needs to be patched and code signed to load the `frida-gadget.so` on start. To patch an APK though, it should be as simple as running the `objection patchapk` command.
 
-## toc
+## Table of Content
 * [patching - dependencies](#patching---dependencies)
 * [(optional) - obtaining play store apks](#optional---obtaining-play-store-apks)
 * [patching - patching-an-apk](#patching---patching-an-apk)
