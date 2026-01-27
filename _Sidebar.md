@@ -12,11 +12,15 @@
 - [Working with Jobs](Working-with-Jobs)
 - [Logging Information](Logging-Information)
 - [Resources](Resources)
-- [Hacking](Hacking)
-- [Development Environment Installation](Development-Environment-Installation)
-- [Agent Development Environment](Agent-Development-Environment)
 - [Plugins](Plugins)
 - [Gadget Configurations](Gadget-Configurations)
+
+## Dev
+- [Hacking](Hacking)
+- [Development Environment Installation](Development-Environment-Installation)
+  - [Agent Development Environment](Agent-Development-Environment)
+
+
 
 ## iOS
 
