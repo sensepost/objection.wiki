@@ -2,7 +2,7 @@ Before you can use any of the `objection` commands on an iOS application, the ap
 
 **Note:** Unfortunately, the only way to get an iOS IPA patched and signed at the moment is by using a computer running macOS (maybe a hackintosh works?). If someone knows of another way, I'm all ears! :) **Only** the signing process needs macOS. Installing and running the patched IPA can be done using any other OS.
 
-## toc
+## Table of Content
 * [preparations - xcode](#preparations---xcode)
 * [preparations - mobileprovision](#preparations---mobileprovision)
 * [patching - dependencies](#patching---dependencies)
