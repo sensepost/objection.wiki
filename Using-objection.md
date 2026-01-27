@@ -3,7 +3,7 @@ This article will walk through some sample usage of `objection`. A few assumptio
 * You have successfully followed the [installation](installation) guide and have the `objection` command available in your `PATH`. 
 * You have successfully patched your application (ie: [an IPA](Patching-iOS-Applications) or [an APK](Patching-Android-Applications)), or added the FridaGadget to your project and deployed it to a device.
 
-## toc
+## Table of Content
 
 * [command format](#command-format)
 * [getting started (ios edition)](#getting-started-ios-edition)
@@ -198,7 +198,7 @@ credentials  {"username":"help","password":"snek"}
 With `objection` [installed](installation), a [patched APK](Patching-Android-Applications) installed to your Android device and with the device connected and authorised to your computer via USB, the `objection` REPL may be started with the `objection -n Gadget start` command:
 
 ```txt
-$ objection explore
+$ objection -n Gadget start
 
      _     _         _   _
  ___| |_  |_|___ ___| |_|_|___ ___
