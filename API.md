@@ -2,7 +2,7 @@ Since `objection` version 1.5.0, an optional API has been made available. The AP
 
 To skip the details, jump down to the summary [here](#summary)
 
-# toc
+# Table of Contents
 - [starting](#starting)
 - [rpc methods](#rpc-methods-endpoint)
   - [rpc android example](#rpc---android-example)
@@ -15,7 +15,7 @@ The `objection` API interface may be started in two ways, of which both ways are
 
 i. *Headless Mode:* The first mode is a 'headless mode', meaning that the objection REPL will not be available. To start the API, simply run the `objection api`. If you need to specify a port for the API to run on, do this with `objection --api-port 8000 api` (as an example).
 
-ii. *REPL and API:* The second mode is by using the normal `objection explore` command, but this time, adding the `--enable-api` flag to the `explore` subcommand. For example: `objection explore --enable-api`. If you need to specify a port for the API to listen on, an example invocation may be: `objection --api-port 8000 explore --enable-api`.
+ii. *REPL and API:* The second mode is by using the normal `objection start` command, but this time, adding the `--enable-api` flag to the `start` subcommand. For example: `objection start --enable-api`. If you need to specify a port for the API to listen on, an example invocation may be: `objection --api-port 8000 start --enable-api`.
 
 ## rpc methods endpoint
 The `objection` API exposes and endpoint at `/rpc/invoke/<method name>` where `<method name>` is the name of the RPC method from the specification file. All of the RPC methods exposed by the Frida agent are callable by the `objection` API. RPC endpoints may be sourced by looking at the appropriate agent [RPC specification files](https://github.com/sensepost/objection/tree/master/agent/src/rpc).
