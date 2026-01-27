@@ -1,6 +1,6 @@
 It is possible to extend the core features of objection using plugins. In short, plugins allow one to use a single, self-contained python file (which may or may not include the necessary Frida scripts), and load it as part of the default objection REPL. This means, depending on what your plugin does, a tab completable command will be added to the objection REPL to execute whatever your plugin is built to do. Frida scripts outside of the default objection agent may be run using a plugin, meaning that one may not necessarily need to edit the agent to get new features locally, quickly.
 
-# toc
+# Table of Content
 
 - [plugin structure](#plugin-structure)
   - [example plugins](#example-plugins)
@@ -27,7 +27,7 @@ A few examples of plugins are available, and may be found at the following locat
 
 ## loading plugins
 
-Two options exist to load plugins in objection. The first is by specifying a folder to scan for plugin repositories with the `-P/--plugin-folder` flag added to the `explore` CLI command. The second is by running the `plugin load` command, specifying the path to a repository inside of the objection REPL.
+Two options exist to load plugins in objection. The first is by specifying a folder to scan for plugin repositories with the `-P/--plugin-folder` flag added to the `start` CLI command. The second is by running the `plugin load` command, specifying the path to a repository inside of the objection REPL.
 
 When specifying the `-P/--plugin-folder` flag, the target directory should contain subdirectories, each being a valid objection plugin.
 
