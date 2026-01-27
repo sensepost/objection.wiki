@@ -4,7 +4,7 @@ Unfortunately, you will need macOS to [patch the IPA](Patching-iOS-Applications)
 
 To run an IPA, we need to do it using tools that will start the target application with the [debugserver](http://iphonedevwiki.net/index.php/Debugserver) started.
 
-## toc
+## Table of Content
 * [installing and running on macos](#installing-and-running-on-macos)
     * [ios-deploy installation](#ios-deploy-installation)
     * [running your application](#running-your-application)
