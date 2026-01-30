@@ -83,6 +83,7 @@ With **all** of the above dependencies solved, we can finally patch an actual IP
 ```
 objection patchipa --source my-app.ipa --codesign-signature 0C2E8200Dxxxx
 ```
+_If you extracted the IPA from a device, you need the decrypted version as otherwise objection has no way to extract the files from it._
 
 This command will extract the IPA, locate the app binary, patch it to load the `FridaGadget.dylib`, codesign the dylib and applications binary and repackage it for you.
 
